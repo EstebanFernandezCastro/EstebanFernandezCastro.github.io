@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio profesional de Esteban Fernandez Castro. Sistemas, redes, virtualización e infraestructura IT.">
+  <title>Esteban Fernandez Castro | IT Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #111b2d;
+      --surface2: #17243a;
+      --text: #edf3ff;
+      --muted: #9aabc4;
+      --blue: #398bff;
+      --border: #24334b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8,13,24,.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .logo span, .accent {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 66px);
+      line-height: 1.12;
+      letter-spacing: -3px;
+      max-width: 850px;
+    }
+
+    .hero h2 {
+      font-size: clamp(20px, 3vw, 29px);
+      color: var(--blue);
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 12px 22px;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: #2274e8;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    section {
+      padding: 85px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin-bottom: 28px;
+    }
+
+    .about-text {
+      max-width: 800px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 12px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 17px;
+      padding: 5px 9px;
+      background: rgba(57,139,255,.12);
+      color: #70adff;
+      border-radius: 5px;
+      font-size: 11px;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 35px;
+      max-width: 700px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 750px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 10px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        min-height: 500px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        gap: 9px;
+        font-size: 9px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#" class="logo">EF<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="container">
+    <section class="hero" style="border:0">
+      <div class="eyebrow">IT · SYSTEMS · NETWORKING</div>
+      <h1>ESTEBAN FERNANDEZ CASTRO</h1>
+      <h2>IT Systems & Infrastructure</h2>
+      <p>
+        IT enthusiast focused on systems administration, networking,
+        virtualization and infrastructure management.
+        Building practical solutions through hands-on projects
+        and continuous learning.
+      </p>
+      <div class="actions">
+        <a href="#projects" class="btn">Explore my projects ↗</a>
+        <a href="https://github.com/EstebanFernandezCastro"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn-outline">GitHub Profile ↗</a>
+      </div>
+    </section>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-label">01 / ABOUT ME</div>
+      <h2 class="section-title">About me</h2>
+      <p class="about-text">
+        I am developing my professional career in IT, with a strong
+        interest in systems administration, networking and IT
+        infrastructure. I enjoy building and managing my own lab
+        environments, testing technologies and solving technical
+        challenges through practical experience.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">02 / TECHNOLOGIES</div>
+      <h2 class="section-title">Technical skills</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Systems Administration</h3>
+          <p>Windows Server, Active Directory, Linux and user management.</p>
+          <span class="tag">SYSTEMS</span>
+        </article>
+
+        <article class="card">
+          <h3>Networking</h3>
+          <p>MikroTik, TCP/IP, DHCP, DNS, VPN and network segmentation.</p>
+          <span class="tag">NETWORKING</span>
+        </article>
+
+        <article class="card">
+          <h3>Virtualization</h3>
+          <p>Proxmox VE, virtual machines, containers and lab environments.</p>
+          <span class="tag">VIRTUALIZATION</span>
+        </article>
+
+        <article class="card">
+          <h3>Monitoring</h3>
+          <p>Grafana, infrastructure monitoring and performance visualization.</p>
+          <span class="tag">MONITORING</span>
+        </article>
+
+        <article class="card">
+          <h3>Storage</h3>
+          <p>TrueNAS, network storage and data management.</p>
+          <span class="tag">STORAGE</span>
+        </article>
+
+        <article class="card">
+          <h3>Automation</h3>
+          <p>Shopify, Make, workflow automation and integrations.</p>
+          <span class="tag">AUTOMATION</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-label">03 / PORTFOLIO</div>
+      <h2 class="section-title">Featured projects</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>IT Homelab</h3>
+          <p>Virtualized infrastructure with Proxmox, Windows Server and Linux services.</p>
+          <span class="tag">PROXMOX</span>
+        </article>
+
+        <article class="card">
+          <h3>Network Infrastructure</h3>
+          <p>Home network administration with MikroTik, VPN and network services.</p>
+          <span class="tag">MIKROTIK</span>
+        </article>
+
+        <article class="card">
+          <h3>Monitoring Platform</h3>
+          <p>Grafana deployment and infrastructure monitoring.</p>
+          <span class="tag">GRAFANA</span>
+        </article>
+
+        <article class="card">
+          <h3>Network Storage</h3>
+          <p>TrueNAS deployment and storage infrastructure.</p>
+          <span class="tag">TRUENAS</span>
+        </article>
+
+        <article class="card">
+          <h3>E-commerce Automation</h3>
+          <p>Shopify and Make integration for automated order processing.</p>
+          <span class="tag">SHOPIFY · MAKE</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">04 / CONTACT</div>
+      <h2 class="section-title">Let's connect</h2>
+
+      <div class="contact-box">
+        <p>
+          Interested in IT infrastructure, systems administration
+          and networking opportunities. Feel free to connect with me.
+        </p>
+
+        <div class="actions">
+          <a href="https://github.com/EstebanFernandezCastro"
+             target="_blank" rel="noopener noreferrer" class="btn">
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/estebanfernandescastro/"
+             target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Esteban Fernandez Castro · IT Portfolio
+</footer>
+
+</body>
+</html>
