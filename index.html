@@ -513,6 +513,69 @@
   }
 }
 
+    
+/* HOMELAB STORAGE SECTION */
+
+.storage-section {
+  margin: 55px auto 35px;
+}
+
+.storage-section > h3 {
+  margin-bottom: 25px;
+  color: #e5e7eb;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+.storage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.storage-card {
+  padding: 24px;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  transition: all 0.25s ease;
+}
+
+.storage-card:hover {
+  border-color: #3b82f6;
+  transform: translateY(-3px);
+}
+
+.storage-card h4 {
+  color: #60a5fa;
+  margin: 15px 0 10px;
+}
+
+.storage-card p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.storage-icon {
+  display: inline-flex;
+  min-width: 48px;
+  height: 42px;
+  padding: 0 10px;
+  align-items: center;
+  justify-content: center;
+  color: #60a5fa;
+  background: #172554;
+  border: 1px solid #2563eb;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+.future-card {
+  border-style: dashed;
+  border-color: #64748b;
+}
+    
   </style>
 </head>
 
@@ -845,6 +908,75 @@
 
     </div>
 
+    
+    <div class="storage-section">
+
+      <h3 data-i18n="storageTitle">
+        Almacenamiento y copias de seguridad
+      </h3>
+
+      <div class="storage-grid">
+
+        <article class="storage-card">
+          <div class="storage-icon">SSD</div>
+          <h4 data-i18n="storageSSD">Almacenamiento principal</h4>
+          <p data-i18n="storageSSDDesc">
+            SSD de 250 GB utilizado por el host Proxmox.
+          </p>
+          <span class="tag" data-i18n="storageStatusCurrent">
+            Actualmente instalado
+          </span>
+        </article>
+
+        <article class="storage-card">
+          <div class="storage-icon">2 TB</div>
+          <h4 data-i18n="storageBackup">Almacenamiento de respaldos</h4>
+          <p data-i18n="storageBackupDesc">
+            Disco backup-NFS (taller), destinado a respaldos.
+          </p>
+          <span class="tag" data-i18n="storageStatusCurrent">
+            Actualmente instalado
+          </span>
+        </article>
+
+        <article class="storage-card">
+          <div class="storage-icon">NAS</div>
+          <h4 data-i18n="storageShared">Almacenamiento compartido</h4>
+          <p data-i18n="storageSharedDesc">
+            TrueNAS proporciona carpetas compartidas para servicios como Immich.
+          </p>
+          <span class="tag" data-i18n="storageStatusCurrent">
+            Actualmente instalado
+          </span>
+        </article>
+
+        <article class="storage-card future-card">
+          <div class="storage-icon">+</div>
+          <h4 data-i18n="storageFutureNAS">NAS dedicado</h4>
+          <p data-i18n="storageFutureDesc">
+            Ampliación futura de la capacidad de almacenamiento.
+          </p>
+          <span class="tag" data-i18n="storageStatusPlanned">
+            Planificado
+          </span>
+        </article>
+
+        <article class="storage-card future-card">
+          <div class="storage-icon">PBS</div>
+          <h4 data-i18n="storageFuturePBS">
+            Proxmox Backup Server
+          </h4>
+          <p data-i18n="storageFutureDesc">
+            Mejora futura de las prácticas de protección de datos.
+          </p>
+          <span class="tag" data-i18n="storageStatusPlanned">
+            Planificado
+          </span>
+        </article>
+
+      </div>
+    </div>
+    
     <div id="lab-detail" class="lab-detail" hidden>
       <button class="lab-close" onclick="closeLabDetail()">×</button>
       <div id="lab-detail-content"></div>
@@ -924,6 +1056,19 @@
       homelabContainers: "CONTENEDORES LXC",
       homelabStorage: "ALMACENAMIENTO",
       homelabDetails: "Ver detalles técnicos",
+      storageTitle: "Almacenamiento y copias de seguridad",
+      storageSSD: "Almacenamiento principal",
+      storageBackup: "Almacenamiento de respaldos",
+      storageShared: "Almacenamiento compartido",
+      storageFuture: "Ampliaciones futuras",
+      storageFutureNAS: "NAS dedicado",
+      storageFuturePBS: "Implementación de Proxmox Backup Server",
+      storageStatusCurrent: "Actualmente instalado",
+      storageStatusPlanned: "Planificado",
+      storageSSDDesc: "SSD de 250 GB utilizado por el host Proxmox.",
+      storageBackupDesc: "Disco de 2 TB identificado como backup-NFS (taller), destinado a respaldos.",
+      storageSharedDesc: "TrueNAS como máquina virtual proporciona carpetas compartidas utilizadas por servicios como Immich.",
+      storageFutureDesc: "Ampliación prevista para mejorar la capacidad de almacenamiento y las prácticas de protección de datos."
       homelabStatus: "Estado",
       homelabTechnology: "Tecnologías",
       homelabFunction: "Función",
@@ -977,6 +1122,19 @@
       homelabContainers: "LXC CONTAINERS",
       homelabStorage: "STORAGE",
       homelabDetails: "View technical details",
+      storageTitle: "Storage & Backups",
+      storageSSD: "Primary storage",
+      storageBackup: "Backup storage",
+      storageShared: "Shared storage",
+      storageFuture: "Future improvements",
+      storageFutureNAS: "Dedicated NAS",
+      storageFuturePBS: "Proxmox Backup Server implementation",
+      storageStatusCurrent: "Currently installed",
+      storageStatusPlanned: "Planned",
+      storageSSDDesc: "250 GB SSD used by the Proxmox host.",
+      storageBackupDesc: "2 TB disk identified as backup-NFS (taller), dedicated to backups.",
+      storageSharedDesc: "TrueNAS virtual machine provides shared folders used by services such as Immich.",
+      storageFutureDesc: "Planned expansion to increase storage capacity and improve data protection practices."
       homelabStatus: "Status",
       homelabTechnology: "Technologies",
       homelabFunction: "Function",
