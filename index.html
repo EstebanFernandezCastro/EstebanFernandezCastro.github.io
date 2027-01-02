@@ -1470,21 +1470,30 @@ const labDetailsEN = {
 
 let activeLabDetail = null;
 
+
 function showLabDetail(id) {
   activeLabDetail = id;
 
   const lang = localStorage.getItem("portfolio-language") || "es";
 
-  const item = lang === "en"
-    ? labDetailsEN[id]
+  const item = lang === "en" && typeof labDetailsEN !== "undefined"
+    ? (labDetailsEN[id] || labDetails[id])
     : labDetails[id];
 
-  if (!item) return;
+  if (!item) {
+    console.error("No se encontró la ficha:", id);
+    return;
+  }
 
-  const labels = translations[lang];
+  const labels = translations[lang] || translations.es;
 
   const panel = document.getElementById("lab-detail");
   const content = document.getElementById("lab-detail-content");
+
+  if (!panel || !content) {
+    console.error("No se encontró el panel de detalles del Homelab.");
+    return;
+  }
 
   content.innerHTML = `
     <h3>${item.title}</h3>
@@ -1496,6 +1505,7 @@ function showLabDetail(id) {
   panel.hidden = false;
   panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+
 
 function closeLabDetail() {
   document.getElementById("lab-detail").hidden = true;
