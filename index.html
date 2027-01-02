@@ -1278,98 +1278,100 @@
   };
 
   
+
 const labDetails = {
   admin: {
     title: "MacBook Air",
-    function: "Equipo principal utilizado para administrar el laboratorio y acceder a sus servicios.",
+    function: "Equipo principal utilizado para administrar el laboratorio, gestionar la infraestructura y acceder a los servicios.",
     technology: "macOS · Navegador web · Herramientas de administración",
     status: "En uso"
   },
   mikrotik: {
     title: "MikroTik L009UiGS-2HaxD-IN",
-    function: "Router principal de la red. Gestiona el enrutamiento, firewall y acceso remoto.",
+    function: "Router principal de la red. Gestiona el enrutamiento, las reglas de firewall y el acceso remoto seguro.",
     technology: "RouterOS 7.21.2 · Firewall · WireGuard",
-    status: "En uso"
+    status: "En funcionamiento"
   },
   proxmox: {
     title: "Proxmox VE",
-    function: "Plataforma de virtualización que aloja las máquinas virtuales y contenedores del laboratorio.",
-    technology: "Proxmox VE · KVM · LXC · SSD 250 GB",
-    status: "En uso"
+    function: "Plataforma central de virtualización que permite desplegar y administrar máquinas virtuales y contenedores LXC.",
+    technology: "Proxmox VE 9.1.1 · KVM · LXC · SSD 250 GB",
+    status: "En funcionamiento"
   },
   windowsserver: {
     title: "Windows Server 2025",
-    function: "Servidor de laboratorio para administración de dominio y servicios de Active Directory.",
-    technology: "Windows Server 2025 · Active Directory",
-    status: "En uso"
+    function: "Servidor de laboratorio previsto para administrar un dominio y practicar con Active Directory.",
+    technology: "Windows Server 2025 · Active Directory · Máquina virtual",
+    status: "Pendiente de despliegue"
   },
   windows11: {
     title: "Windows 11",
-    function: "Dos equipos cliente utilizados para realizar prácticas de dominio y administración.",
-    technology: "Windows 11 · Active Directory",
-    status: "En uso"
+    function: "Dos máquinas cliente previstas para realizar prácticas de unión a dominio y administración de equipos.",
+    technology: "Windows 11 · Active Directory · Máquinas virtuales",
+    status: "Pendientes de despliegue"
   },
   truenas: {
     title: "TrueNAS",
-    function: "Máquina virtual destinada a proporcionar almacenamiento y carpetas compartidas para servicios como Immich.",
-    technology: "TrueNAS · Máquinas virtuales · Carpetas compartidas",
-    status: "En uso"
+    function: "Sistema de almacenamiento virtualizado que proporciona carpetas compartidas utilizadas por servicios como Immich.",
+    technology: "TrueNAS · Máquina virtual · Almacenamiento compartido",
+    status: "En funcionamiento"
   },
   grafana: {
     title: "Grafana",
-    function: "Plataforma de visualización y monitorización de datos.",
-    technology: "Grafana 12.3.1 · SQLite",
-    status: "En uso"
+    function: "Plataforma de visualización de datos y creación de paneles para la monitorización de infraestructura.",
+    technology: "Grafana 12.3.1 · SQLite · LXC",
+    status: "Instalado"
   },
   influxdb: {
     title: "InfluxDB",
-    function: "Servicio de base de datos de series temporales para el entorno de monitorización.",
-    technology: "InfluxDB · LXC",
+    function: "Base de datos de series temporales destinada a almacenar datos para prácticas de monitorización.",
+    technology: "InfluxDB · LXC · Series temporales",
     status: "Instalado"
   },
   adguard: {
     title: "AdGuard Home",
-    function: "Servicio DNS de la red para gestionar consultas y aplicar filtrado.",
+    function: "Servicio DNS principal de la red. Gestiona las consultas DNS y permite aplicar reglas de filtrado.",
     technology: "AdGuard Home · DNS · LXC",
-    status: "En uso"
+    status: "En funcionamiento"
   },
   nginx: {
     title: "Nginx Proxy Manager",
-    function: "Administración del proxy inverso para acceder a servicios mediante dominios.",
-    technology: "Nginx Proxy Manager · Reverse Proxy",
+    function: "Gestiona el proxy inverso y facilita el acceso a servicios internos mediante nombres de dominio.",
+    technology: "Nginx Proxy Manager · Reverse Proxy · LXC",
     status: "En uso"
   },
   jellyfin: {
     title: "Jellyfin",
-    function: "Servidor multimedia instalado para futuras prácticas y pruebas.",
+    function: "Servidor multimedia instalado para experimentar con servicios de reproducción y gestión de contenido.",
     technology: "Jellyfin · LXC",
-    status: "Instalado, sin uso actual"
+    status: "Instalado · Sin uso actual"
   },
   pbs: {
     title: "Proxmox Backup Server",
-    function: "Plataforma prevista para aprender a gestionar copias de seguridad y restauraciones.",
-    technology: "Proxmox Backup Server",
-    status: "Pendiente de prácticas"
+    function: "Solución para gestionar copias de seguridad de máquinas virtuales y contenedores, así como realizar restauraciones.",
+    technology: "Proxmox Backup Server · Backup · Restauración",
+    status: "Instalado · Pendiente de prácticas"
   },
   database: {
     title: "Base de datos",
-    function: "Contenedor independiente destinado a servicios de base de datos.",
-    technology: "LXC · Base de datos",
+    function: "Contenedor independiente destinado a alojar servicios de bases de datos del laboratorio.",
+    technology: "LXC · Servicio de base de datos",
     status: "Instalado"
   },
   homelab: {
     title: "Homelab",
-    function: "Contenedor adicional del laboratorio. Su función específica queda pendiente de documentar.",
-    technology: "LXC",
+    function: "Contenedor adicional integrado en la infraestructura. Su función específica está pendiente de documentar.",
+    technology: "Proxmox · LXC",
     status: "Instalado"
   },
   backup: {
     title: "backup-NFS (taller)",
-    function: "Almacenamiento de 2 TB conectado al host Proxmox y destinado a respaldos.",
-    technology: "NFS · 2 TB",
-    status: "En uso"
+    function: "Disco de 2 TB conectado al host Proxmox y destinado al almacenamiento de copias de seguridad.",
+    technology: "Almacenamiento conectado al host · 2 TB",
+    status: "Destinado a respaldos"
   }
 };
+
 
   
 const labDetailsEN = {
