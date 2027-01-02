@@ -1081,15 +1081,118 @@ const labDetails = {
   }
 };
 
+  
+const labDetailsEN = {
+  admin: {
+    title: "MacBook Air",
+    function: "Main computer used to administer the lab and access its services.",
+    technology: "macOS · Web browser · Administration tools",
+    status: "In use"
+  },
+  mikrotik: {
+    title: "MikroTik L009UiGS-2HaxD-IN",
+    function: "Main network router. Handles routing, firewall and remote access.",
+    technology: "RouterOS 7.21.2 · Firewall · WireGuard",
+    status: "In use"
+  },
+  proxmox: {
+    title: "Proxmox VE",
+    function: "Virtualization platform hosting virtual machines and LXC containers.",
+    technology: "Proxmox VE · KVM · LXC · 250 GB SSD",
+    status: "In use"
+  },
+  windowsserver: {
+    title: "Windows Server 2025",
+    function: "Lab server providing domain management and Active Directory services.",
+    technology: "Windows Server 2025 · Active Directory",
+    status: "In use"
+  },
+  windows11: {
+    title: "Windows 11",
+    function: "Two client machines used for domain and systems administration exercises.",
+    technology: "Windows 11 · Active Directory",
+    status: "In use"
+  },
+  truenas: {
+    title: "TrueNAS",
+    function: "Virtual machine providing storage and shared folders for services such as Immich.",
+    technology: "TrueNAS · Virtual machine · Shared folders",
+    status: "In use"
+  },
+  grafana: {
+    title: "Grafana",
+    function: "Data visualization and monitoring platform.",
+    technology: "Grafana 12.3.1 · SQLite",
+    status: "In use"
+  },
+  influxdb: {
+    title: "InfluxDB",
+    function: "Time-series database service for the monitoring environment.",
+    technology: "InfluxDB · LXC",
+    status: "Installed"
+  },
+  adguard: {
+    title: "AdGuard Home",
+    function: "Network DNS service for managing queries and applying filtering.",
+    technology: "AdGuard Home · DNS · LXC",
+    status: "In use"
+  },
+  nginx: {
+    title: "Nginx Proxy Manager",
+    function: "Reverse proxy management for accessing services through domain names.",
+    technology: "Nginx Proxy Manager · Reverse Proxy",
+    status: "In use"
+  },
+  jellyfin: {
+    title: "Jellyfin",
+    function: "Installed media server for future lab exercises and testing.",
+    technology: "Jellyfin · LXC",
+    status: "Installed, not currently in use"
+  },
+  pbs: {
+    title: "Proxmox Backup Server",
+    function: "Planned platform for learning backup management and restoration.",
+    technology: "Proxmox Backup Server",
+    status: "Practice pending"
+  },
+  database: {
+    title: "Database",
+    function: "Independent container intended for database services.",
+    technology: "LXC · Database",
+    status: "Installed"
+  },
+  homelab: {
+    title: "Homelab",
+    function: "Additional lab container. Its specific purpose is yet to be documented.",
+    technology: "LXC",
+    status: "Installed"
+  },
+  backup: {
+    title: "backup-NFS (taller)",
+    function: "2 TB storage connected to the Proxmox host and used for backups.",
+    technology: "NFS · 2 TB",
+    status: "In use"
+  }
+};
+  
+
+let activeLabDetail = null;
+
 function showLabDetail(id) {
-  const item = labDetails[id];
+  activeLabDetail = id;
+
+  const lang = localStorage.getItem("portfolio-language") || "es";
+
+  const item = lang === "en"
+    ? labDetailsEN[id]
+    : labDetails[id];
+
   if (!item) return;
+
+  const labels = translations[lang];
 
   const panel = document.getElementById("lab-detail");
   const content = document.getElementById("lab-detail-content");
-
-  const lang = localStorage.getItem("language") || "es";
-  const labels = translations[lang];
 
   content.innerHTML = `
     <h3>${item.title}</h3>
@@ -1104,6 +1207,7 @@ function showLabDetail(id) {
 
 function closeLabDetail() {
   document.getElementById("lab-detail").hidden = true;
+  activeLabDetail = null;
 }
 
   
@@ -1123,6 +1227,9 @@ function closeLabDetail() {
     } catch (error) {
       // La web sigue funcionando aunque el almacenamiento esté bloqueado.
     }
+    if (activeLabDetail) {
+      showLabDetail(activeLabDetail);
+}
   }
 
   let initialLanguage = "es";
