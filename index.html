@@ -987,6 +987,126 @@
     }
   };
 
+  
+const labDetails = {
+  admin: {
+    title: "MacBook Air",
+    function: "Equipo principal utilizado para administrar el laboratorio y acceder a sus servicios.",
+    technology: "macOS · Navegador web · Herramientas de administración",
+    status: "En uso"
+  },
+  mikrotik: {
+    title: "MikroTik L009UiGS-2HaxD-IN",
+    function: "Router principal de la red. Gestiona el enrutamiento, firewall y acceso remoto.",
+    technology: "RouterOS 7.21.2 · Firewall · WireGuard",
+    status: "En uso"
+  },
+  proxmox: {
+    title: "Proxmox VE",
+    function: "Plataforma de virtualización que aloja las máquinas virtuales y contenedores del laboratorio.",
+    technology: "Proxmox VE · KVM · LXC · SSD 250 GB",
+    status: "En uso"
+  },
+  windowsserver: {
+    title: "Windows Server 2025",
+    function: "Servidor de laboratorio para administración de dominio y servicios de Active Directory.",
+    technology: "Windows Server 2025 · Active Directory",
+    status: "En uso"
+  },
+  windows11: {
+    title: "Windows 11",
+    function: "Dos equipos cliente utilizados para realizar prácticas de dominio y administración.",
+    technology: "Windows 11 · Active Directory",
+    status: "En uso"
+  },
+  truenas: {
+    title: "TrueNAS",
+    function: "Máquina virtual destinada a proporcionar almacenamiento y carpetas compartidas para servicios como Immich.",
+    technology: "TrueNAS · Máquinas virtuales · Carpetas compartidas",
+    status: "En uso"
+  },
+  grafana: {
+    title: "Grafana",
+    function: "Plataforma de visualización y monitorización de datos.",
+    technology: "Grafana 12.3.1 · SQLite",
+    status: "En uso"
+  },
+  influxdb: {
+    title: "InfluxDB",
+    function: "Servicio de base de datos de series temporales para el entorno de monitorización.",
+    technology: "InfluxDB · LXC",
+    status: "Instalado"
+  },
+  adguard: {
+    title: "AdGuard Home",
+    function: "Servicio DNS de la red para gestionar consultas y aplicar filtrado.",
+    technology: "AdGuard Home · DNS · LXC",
+    status: "En uso"
+  },
+  nginx: {
+    title: "Nginx Proxy Manager",
+    function: "Administración del proxy inverso para acceder a servicios mediante dominios.",
+    technology: "Nginx Proxy Manager · Reverse Proxy",
+    status: "En uso"
+  },
+  jellyfin: {
+    title: "Jellyfin",
+    function: "Servidor multimedia instalado para futuras prácticas y pruebas.",
+    technology: "Jellyfin · LXC",
+    status: "Instalado, sin uso actual"
+  },
+  pbs: {
+    title: "Proxmox Backup Server",
+    function: "Plataforma prevista para aprender a gestionar copias de seguridad y restauraciones.",
+    technology: "Proxmox Backup Server",
+    status: "Pendiente de prácticas"
+  },
+  database: {
+    title: "Base de datos",
+    function: "Contenedor independiente destinado a servicios de base de datos.",
+    technology: "LXC · Base de datos",
+    status: "Instalado"
+  },
+  homelab: {
+    title: "Homelab",
+    function: "Contenedor adicional del laboratorio. Su función específica queda pendiente de documentar.",
+    technology: "LXC",
+    status: "Instalado"
+  },
+  backup: {
+    title: "backup-NFS (taller)",
+    function: "Almacenamiento de 2 TB conectado al host Proxmox y destinado a respaldos.",
+    technology: "NFS · 2 TB",
+    status: "En uso"
+  }
+};
+
+function showLabDetail(id) {
+  const item = labDetails[id];
+  if (!item) return;
+
+  const panel = document.getElementById("lab-detail");
+  const content = document.getElementById("lab-detail-content");
+
+  const lang = localStorage.getItem("language") || "es";
+  const labels = translations[lang];
+
+  content.innerHTML = `
+    <h3>${item.title}</h3>
+    <p><strong>${labels.homelabFunction}:</strong> ${item.function}</p>
+    <p><strong>${labels.homelabTechnology}:</strong> ${item.technology}</p>
+    <p><strong>${labels.homelabStatus}:</strong> ${item.status}</p>
+  `;
+
+  panel.hidden = false;
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function closeLabDetail() {
+  document.getElementById("lab-detail").hidden = true;
+}
+
+  
   function setLanguage(lang) {
     document.documentElement.lang = lang;
 
